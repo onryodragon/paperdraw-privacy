@@ -277,22 +277,30 @@
 
       <h3>2. Local On-Device Game Progress Storage</h3>
       <p>
-        All game state data—including unlocked puzzle levels, earned star ratings, sound preferences, selected interface language, and custom drafts created in the in-game Level Editor—is stored strictly locally on your device using standard local application storage (<code>localStorage</code>). This data never leaves your device and can be erased at any time using the in-game <em>"New Game"</em> reset option or by clearing app storage in your device settings.
+        All game state data—including unlocked puzzle levels, earned star ratings, sound preferences, and selected interface language—is stored strictly locally on your device using standard local application storage (<code>localStorage</code>). This data never leaves your device and can be erased at any time using the in-game <em>"New Game"</em> reset option or by clearing app storage in your device settings.
       </p>
 
-      <h3>3. Third-Party Advertising SDK: Huawei Ads Kit (Petal Ads) &amp; OAID</h3>
+      <h3>3. Third-Party Advertising SDKs: Huawei Ads Kit (Petal Ads) &amp; Unity Ads</h3>
       <p>
-        To keep <strong>Paper Draw: Physics Puzzle</strong> free to play, the App integrates the official <strong>Huawei Ads Kit (Petal Ads)</strong> SDK (<code>com.huawei.hms:ads-lite</code>) provided by Huawei Services (Hong Kong) Co., Limited / Aspiegel SE (depending on your region) to display banner advertisements, interstitial advertisements between levels, and optional user-initiated rewarded advertisements (for example, viewing puzzle hints or receiving bonus ink).
-      </p>
-      <p>
-        When advertisements are requested or displayed, Huawei Ads Kit (Petal Ads) may automatically collect and process certain device and interaction data in accordance with Huawei's privacy standards, including:
+        To keep <strong>Paper Draw: Physics Puzzle</strong> free to play, the App uses a hybrid advertising setup to display banner advertisements, interstitial advertisements between levels, and optional user-initiated rewarded advertisements (for example, viewing puzzle hints or receiving bonus ink):
       </p>
       <ul>
         <li>
-          <strong>OAID (Open Advertising Identifier):</strong> A non-permanent, user-resettable device advertising identifier provided on Huawei Mobile Services (HMS) and compatible Android devices. OAID is processed for advertisement delivery, frequency capping, anti-fraud security, attribution, and—where permitted by your device settings—personalized advertising.
+          <strong>Huawei Ads Kit (Petal Ads):</strong> Official SDK (<code>com.huawei.hms:ads-lite</code>) provided by Huawei Services (Hong Kong) Co., Limited / Aspiegel SE (depending on your region), prioritized on Huawei Mobile Services (HMS) devices.
         </li>
         <li>
-          <strong>Device &amp; Technical Information:</strong> Device brand, device model, operating system version, screen size/density, system language and region, carrier/network connection type (Wi-Fi or mobile data), and IP address (used for coarse regional ad selection and fraud prevention).
+          <strong>Unity Ads (Unity Technologies):</strong> Official SDK (<code>com.unity3d.ads:unity-ads</code>) provided by Unity Technologies, used on devices without HMS Core or as an automatic fallback when Petal Ads cannot serve an advertisement.
+        </li>
+      </ul>
+      <p>
+        When advertisements are requested or displayed, Huawei Ads Kit and/or Unity Ads may automatically collect and process certain device and interaction data in accordance with their privacy policies, including:
+      </p>
+      <ul>
+        <li>
+          <strong>Advertising Identifiers (OAID / AAID):</strong> Non-permanent, user-resettable advertising identifiers such as Huawei's <strong>OAID (Open Advertising Identifier)</strong> on HMS devices or Android's Advertising ID (AAID) on standard Android devices. These are processed for advertisement delivery, frequency capping, anti-fraud security, attribution, and—where permitted by your device settings—personalized advertising.
+        </li>
+        <li>
+          <strong>Device &amp; Technical Information:</strong> Device brand, device model, operating system version, screen size/density, system language and region, carrier/network connection type (Wi-Fi or mobile data), and IP address (used for coarse regional ad selection, diagnostics, and fraud prevention).
         </li>
         <li>
           <strong>Ad Interaction Data:</strong> Ad load requests, impressions, clicks, dismissal events, and rewarded video completion events (solely to grant the requested in-game hint or bonus ink reward).
@@ -300,15 +308,16 @@
       </ul>
 
       <div class="callout">
-        <strong>How to Opt Out of Personalized Ads &amp; Reset Your OAID:</strong><br />
-        You have full control over your <strong>OAID (Open Advertising Identifier)</strong> on Huawei / Android devices at any time:
+        <strong>How to Opt Out of Personalized Ads &amp; Reset Your Advertising ID:</strong><br />
+        You have full control over your <strong>OAID / Advertising ID</strong> on Huawei and Android devices at any time:
         <ul>
-          <li>Open your device <strong>Settings &rarr; Privacy &rarr; Ads and privacy</strong> (or <strong>Settings &rarr; Security &amp; privacy &rarr; More settings &rarr; Device identifier</strong>).</li>
-          <li>Enable <strong>"Disable personalized ads"</strong> to stop interest-based ad targeting (you will still see contextual/non-personalized ads).</li>
-          <li>Tap <strong>"Reset Ad-ID"</strong> at any time to generate a brand-new OAID and unlink prior advertising history.</li>
+          <li>Open your device <strong>Settings &rarr; Privacy &rarr; Ads and privacy</strong> (or <strong>Settings &rarr; Google &rarr; Ads</strong> / <strong>More settings &rarr; Device identifier</strong>).</li>
+          <li>Enable <strong>"Disable personalized ads"</strong> / <strong>"Delete advertising ID"</strong> to stop interest-based ad targeting (you will still see contextual/non-personalized ads).</li>
+          <li>Tap <strong>"Reset Ad-ID"</strong> at any time to generate a brand-new advertising identifier and unlink prior advertising history.</li>
         </ul>
-        For full details on Huawei's advertising data practices, please review the official Petal Ads / Huawei Privacy Notice:
-        <a href="https://consumer.huawei.com/en/privacy/privacy-policy/" target="_blank" rel="noopener noreferrer">https://consumer.huawei.com/en/privacy/privacy-policy/</a>
+        For full details on our advertising partners' data practices, please review their official privacy policies:<br />
+        &bull; Huawei / Petal Ads: <a href="https://consumer.huawei.com/en/privacy/privacy-policy/" target="_blank" rel="noopener noreferrer">https://consumer.huawei.com/en/privacy/privacy-policy/</a><br />
+        &bull; Unity Ads (Unity Technologies): <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">https://unity.com/legal/privacy-policy</a>
       </div>
 
       <h3>4. Device Permissions Used</h3>
@@ -316,7 +325,7 @@
         <code>com.dragovex.paperdraw</code> requests only the minimal technical permissions required for advertising connectivity:
       </p>
       <ul>
-        <li><code>android.permission.INTERNET</code> — Used exclusively to request and load Huawei Petal Ads content when your device is online.</li>
+        <li><code>android.permission.INTERNET</code> — Used exclusively to request and load Huawei Petal Ads and Unity Ads content when your device is online.</li>
         <li><code>android.permission.ACCESS_NETWORK_STATE</code> — Used to check whether an active internet connection exists before attempting to load advertisements. Core puzzle gameplay works offline.</li>
       </ul>
       <p>
@@ -325,7 +334,7 @@
 
       <h3>5. Legal Basis, Data Retention &amp; Security</h3>
       <p>
-        Where applicable data protection laws (such as GDPR or Turkish KVKK) apply, local game preferences are processed solely to provide core app functionality, while advertising data processed by Huawei Ads Kit relies on your device-level privacy preferences/consent and legitimate interests in fraud prevention and ad measurement. All network communication performed by Huawei Ads Kit is encrypted in transit via HTTPS/TLS.
+        Where applicable data protection laws (such as GDPR or Turkish KVKK) apply, local game preferences are processed solely to provide core app functionality, while advertising data processed by Huawei Ads Kit and Unity Ads relies on your device-level privacy preferences/consent and legitimate interests in fraud prevention and ad measurement. All network communication performed by Huawei Ads Kit and Unity Ads is encrypted in transit via HTTPS/TLS.
       </p>
 
       <h3>6. Children's Privacy</h3>
@@ -375,22 +384,30 @@
 
       <h3>2. Cihaz İçi Yerel İlerleme Kaydı</h3>
       <p>
-        Açılan bölümler, kazanılan yıldızlar, ses tercihi, dil seçimi ve Bölüm Editörü'nde oluşturduğunuz taslaklar yalnızca kendi cihazınızın yerel uygulama belleğinde (<code>localStorage</code>) tutulur. Bu veriler harici bir sunucuya gönderilmez; dilediğiniz zaman oyun içindeki <em>"Yeni Oyun"</em> sıfırlama seçeneğiyle veya cihazınızın uygulama ayarlarından verileri temizleyerek kalıcı olarak silebilirsiniz.
+        Açılan bölümler, kazanılan yıldızlar, ses tercihi ve dil seçimi yalnızca kendi cihazınızın yerel uygulama belleğinde (<code>localStorage</code>) tutulur. Bu veriler harici bir sunucuya gönderilmez; dilediğiniz zaman oyun içindeki <em>"Yeni Oyun"</em> sıfırlama seçeneğiyle veya cihazınızın uygulama ayarlarından verileri temizleyerek kalıcı olarak silebilirsiniz.
       </p>
 
-      <h3>3. Üçüncü Taraf Reklam Hizmeti: Huawei Ads Kit (Petal Ads) ve OAID</h3>
+      <h3>3. Üçüncü Taraf Reklam Hizmetleri: Huawei Ads Kit (Petal Ads) ve Unity Ads</h3>
       <p>
-        <strong>Paper Draw: Physics Puzzle</strong> oyununun ücretsiz sunulabilmesi amacıyla Uygulama içerisinde Huawei Services (Hong Kong) Co., Limited / Aspiegel SE tarafından sağlanan resmi <strong>Huawei Ads Kit (Petal Ads)</strong> reklam SDK'sı (<code>com.huawei.hms:ads-lite</code>) kullanılmaktadır. Bu kapsamda ekran altı sabit banner reklamlar, bölüm geçiş reklamları (interstitial) ve yalnızca oyuncunun kendi isteğiyle başlattığı ödüllü reklamlar (ipucu ve ek mürekkep kazanımı için) gösterilir.
-      </p>
-      <p>
-        Reklamların yüklenmesi, gösterilmesi ve dolandırıcılığın önlenmesi amacıyla Huawei Ads Kit (Petal Ads) aşağıdaki teknik verileri Huawei gizlilik standartlarına uygun biçimde işleyebilir:
+        <strong>Paper Draw: Physics Puzzle</strong> oyununun ücretsiz sunulabilmesi amacıyla Uygulama içerisinde ekran altı sabit banner reklamlar, bölüm geçiş reklamları (interstitial) ve yalnızca oyuncunun kendi isteğiyle başlattığı ödüllü reklamlar (ipucu ve ek mürekkep kazanımı için) göstermek üzere hibrit bir reklam altyapısı kullanılmaktadır:
       </p>
       <ul>
         <li>
-          <strong>OAID (Open Advertising Identifier — Açık Reklam Kimliği):</strong> Huawei Mobil Servisleri (HMS) ve uyumlu Android cihazlarda sunulan, kalıcı olmayan ve kullanıcı tarafından sıfırlanabilen reklam tanımlayıcısıdır. OAID; reklam gösterim sıklığının dengelenmesi, sahte tıklama önleme, reklam ölçümlemesi ve cihaz ayarlarınız izin verdiği ölçüde kişiselleştirilmiş reklam sunumu için işlenir.
+          <strong>Huawei Ads Kit (Petal Ads):</strong> Huawei Services (Hong Kong) Co., Limited / Aspiegel SE tarafından sağlanan resmi SDK (<code>com.huawei.hms:ads-lite</code>); Huawei Mobil Servisleri (HMS) bulunan cihazlarda öncelikli olarak kullanılır.
         </li>
         <li>
-          <strong>Cihaz ve Ağ Bilgileri:</strong> Cihaz modeli, işletim sistemi sürümü, ekran çözünürlüğü, dil ve ülke/bölge bilgisi, ağ bağlantı türü (Wi-Fi / mobil veri) ve IP adresi (yaklaşık bölgesel reklam uyumu ve güvenlik için).
+          <strong>Unity Ads (Unity Technologies):</strong> Unity Technologies tarafından sağlanan resmi SDK (<code>com.unity3d.ads:unity-ads</code>); HMS Core bulunmayan cihazlarda veya Petal Ads reklam yükleyemediğinde otomatik yedek (fallback) olarak devreye girer.
+        </li>
+      </ul>
+      <p>
+        Reklamların yüklenmesi, gösterilmesi ve dolandırıcılığın önlenmesi amacıyla Huawei Ads Kit ve/veya Unity Ads aşağıdaki teknik verileri kendi gizlilik politikalarına uygun biçimde işleyebilir:
+      </p>
+      <ul>
+        <li>
+          <strong>Reklam Kimlikleri (OAID / AAID):</strong> Huawei Mobil Servisleri (HMS) cihazlarda sunulan <strong>OAID (Open Advertising Identifier — Açık Reklam Kimliği)</strong> veya standart Android cihazlardaki Reklam Kimliği (AAID) gibi kalıcı olmayan ve kullanıcı tarafından sıfırlanabilen tanımlayıcılardır. Reklam gösterim sıklığının dengelenmesi, sahte tıklama önleme, reklam ölçümlemesi ve cihaz ayarlarınız izin verdiği ölçüde kişiselleştirilmiş reklam sunumu için işlenir.
+        </li>
+        <li>
+          <strong>Cihaz ve Ağ Bilgileri:</strong> Cihaz modeli, işletim sistemi sürümü, ekran çözünürlüğü, dil ve ülke/bölge bilgisi, ağ bağlantı türü (Wi-Fi / mobil veri) ve IP adresi (yaklaşık bölgesel reklam uyumu, tanılama ve güvenlik için).
         </li>
         <li>
           <strong>Reklam Etkileşim Verileri:</strong> Reklam yükleme istekleri, görüntülenme, tıklama ve ödüllü reklamın tamamlanma bilgisi (oyun içi ipucu/mürekkep ödülünü tanımlamak için).
@@ -398,15 +415,16 @@
       </ul>
 
       <div class="callout">
-        <strong>OAID Sıfırlama ve Kişiselleştirilmiş Reklamları Kapatma:</strong><br />
-        Huawei / Android cihazınızda <strong>OAID (Open Advertising Identifier)</strong> tercihlerinizi dilediğiniz an değiştirebilirsiniz:
+        <strong>Reklam Kimliği Sıfırlama ve Kişiselleştirilmiş Reklamları Kapatma:</strong><br />
+        Huawei ve Android cihazınızda <strong>OAID / Reklam Kimliği</strong> tercihlerinizi dilediğiniz an değiştirebilirsiniz:
         <ul>
-          <li>Cihazınızda <strong>Ayarlar &rarr; Gizlilik &rarr; Reklamlar ve gizlilik</strong> (veya <strong>Ayarlar &rarr; Güvenlik ve gizlilik &rarr; Diğer ayarlar &rarr; Cihaz tanımlayıcısı</strong>) menüsünü açın.</li>
-          <li>İlgi alanına dayalı reklamları durdurmak için <strong>"Kişiselleştirilmiş reklamları devre dışı bırak"</strong> seçeneğini etkinleştirin.</li>
-          <li>Mevcut reklam kimliğinizi yenilemek için <strong>"Reklam Kimliğini Sıfırla" (Reset Ad-ID)</strong> seçeneğine dokunarak yeni bir OAID oluşturun.</li>
+          <li>Cihazınızda <strong>Ayarlar &rarr; Gizlilik &rarr; Reklamlar ve gizlilik</strong> (veya <strong>Ayarlar &rarr; Google &rarr; Reklamlar</strong> / <strong>Diğer ayarlar &rarr; Cihaz tanımlayıcısı</strong>) menüsünü açın.</li>
+          <li>İlgi alanına dayalı reklamları durdurmak için <strong>"Kişiselleştirilmiş reklamları devre dışı bırak"</strong> / <strong>"Reklam kimliğini sil"</strong> seçeneğini etkinleştirin.</li>
+          <li>Mevcut reklam kimliğinizi yenilemek için <strong>"Reklam Kimliğini Sıfırla" (Reset Ad-ID)</strong> seçeneğine dokunarak yeni bir kimlik oluşturun.</li>
         </ul>
-        Huawei reklam veri işleme ilkeleri hakkında ayrıntılı bilgi için resmi gizlilik sayfasını inceleyebilirsiniz:
-        <a href="https://consumer.huawei.com/tr/privacy/privacy-policy/" target="_blank" rel="noopener noreferrer">https://consumer.huawei.com/tr/privacy/privacy-policy/</a>
+        Reklam ortaklarımızın veri işleme ilkeleri hakkında ayrıntılı bilgi için resmi gizlilik sayfalarını inceleyebilirsiniz:<br />
+        &bull; Huawei / Petal Ads: <a href="https://consumer.huawei.com/tr/privacy/privacy-policy/" target="_blank" rel="noopener noreferrer">https://consumer.huawei.com/tr/privacy/privacy-policy/</a><br />
+        &bull; Unity Ads (Unity Technologies): <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">https://unity.com/legal/privacy-policy</a>
       </div>
 
       <h3>4. Kullanılan Cihaz İzinleri</h3>
@@ -414,7 +432,7 @@
         <code>com.dragovex.paperdraw</code> paketi yalnızca reklam bağlantısı için zorunlu olan temel ağ izinlerini içerir:
       </p>
       <ul>
-        <li><code>android.permission.INTERNET</code> — Cihaz çevrimiçiyken Huawei Petal Ads reklam içeriklerini yüklemek için kullanılır.</li>
+        <li><code>android.permission.INTERNET</code> — Cihaz çevrimiçiyken Huawei Petal Ads ve Unity Ads reklam içeriklerini yüklemek için kullanılır.</li>
         <li><code>android.permission.ACCESS_NETWORK_STATE</code> — Reklam isteği göndermeden önce internet bağlantısının durumunu kontrol etmek için kullanılır; oyunun 100 bölümlük bulmaca içeriği çevrimdışı da oynanabilir.</li>
       </ul>
       <p>
@@ -423,7 +441,7 @@
 
       <h3>5. Veri Güvenliği, KVKK / GDPR Hakları ve Çocukların Gizliliği</h3>
       <p>
-        Huawei Ads Kit üzerinden gerçekleşen tüm veri iletimi HTTPS/TLS şifrelemesiyle korunur. 6698 sayılı KVKK ve ilgili mevzuat kapsamında cihazınızdaki yerel verileri uygulama ayarlarından silebilir, OAID üzerinden kişiselleştirilmiş reklam iznini kapatabilir ve veri işlemeye ilişkin her türlü sorunuz için bizimle iletişime geçebilirsiniz. Uygulama çocuklardan bilerek kişisel veri toplamaz; ebeveyn veya yasal temsilci olarak herhangi bir talebiniz olması halinde aşağıdaki e-posta adresinden bize ulaşabilirsiniz.
+        Huawei Ads Kit ve Unity Ads üzerinden gerçekleşen tüm veri iletimi HTTPS/TLS şifrelemesiyle korunur. 6698 sayılı KVKK ve ilgili mevzuat kapsamında cihazınızdaki yerel verileri uygulama ayarlarından silebilir, OAID / AAID üzerinden kişiselleştirilmiş reklam iznini kapatabilir ve veri işlemeye ilişkin her türlü sorunuz için bizimle iletişime geçebilirsiniz. Uygulama çocuklardan bilerek kişisel veri toplamaz; ebeveyn veya yasal temsilci olarak herhangi bir talebiniz olması halinde aşağıdaki e-posta adresinden bize ulaşabilirsiniz.
       </p>
 
       <h3>6. Politika Güncellemeleri ve İletişim</h3>
